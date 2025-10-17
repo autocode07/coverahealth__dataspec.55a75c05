@@ -1,0 +1,8 @@
+-e .
+black
+isort
+pytest
+setuptools>=41.4.0
+tox
+twine
+wheel
