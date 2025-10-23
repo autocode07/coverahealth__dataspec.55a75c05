@@ -590,7 +590,7 @@ class SetSpec(Spec):
 
 
 @attr.s(auto_attribs=True, frozen=True, slots=True)
-class TupleSpec(Spec):
+class TupleSpec():
     tag: Tag
     _pred: Tuple[SpecPredicate, ...]
     _specs: Tuple[Spec, ...]
