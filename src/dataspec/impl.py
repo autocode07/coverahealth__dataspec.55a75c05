@@ -448,7 +448,8 @@ class CollSpec(Spec):
                 convert_value=type,
             )
             def coll_is_type(v) -> bool:
-                return isinstance(v, type_)  # type: ignore
+                """TODO: Implement this function"""
+                return isinstance(v, (list, tuple, set, dict, frozenset))
 
             validators.append(coll_is_type)
 
