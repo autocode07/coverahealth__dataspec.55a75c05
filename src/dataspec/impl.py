@@ -662,9 +662,6 @@ def _anypred(*preds: SpecPredicate, conformer: Optional[Conformer] = None) -> Sp
     specs = [s(pred) for pred in preds]
 
     def _any_pred(e) -> bool:
-        for spec in specs:
-            if spec.is_valid(e):
-                return True
 
         return False
 
