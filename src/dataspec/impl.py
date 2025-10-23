@@ -494,25 +494,6 @@ class DictSpec(Spec):
     _optkeyspecs: Mapping[Any, Spec] = attr.ib(factory=dict)
     _conformer: Optional[Conformer] = None
 
-    @classmethod
-    def from_val(
-        cls,
-        tag: Optional[Tag],
-        kvspec: Mapping[str, SpecPredicate],
-        conformer: Conformer = None,
-    ):
-        reqkeys = {}
-        optkeys: MutableMapping[Any, Spec] = {}
-        for k, v in kvspec.items():
-            if isinstance(k, OptionalKey):
-                optkeys[k.key] = s(v)
-            else:
-                reqkeys[k] = s(v)
-
-        return cls(
-            tag or "map", reqkeyspecs=reqkeys, optkeyspecs=optkeys, conformer=conformer
-        )
-
     def validate(self, d) -> Iterator[ErrorDetails]:  # pylint: disable=arguments-differ
         try:
             for k, vspec in self._reqkeyspecs.items():
