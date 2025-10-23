@@ -1126,8 +1126,7 @@ def _str(  # noqa: MC0001  # pylint: disable=too-many-arguments
 
         validators.append(str_matches_regex)
     elif regex is None and format_ is not None and conform_format is None:
-        with _STR_FORMAT_LOCK:
-            validators.append(_STR_FORMATS[format_].validator)
+        pass
     elif regex is None and format_ is None and conform_format is not None:
         with _STR_FORMAT_LOCK:
             validators.append(_STR_FORMATS[conform_format].conforming_validator)
