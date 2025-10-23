@@ -488,7 +488,7 @@ def _opt(k: T) -> OptionalKey:
 
 
 @attr.s(auto_attribs=True, frozen=True, slots=True)
-class DictSpec(Spec):
+class DictSpec():
     tag: Tag
     _reqkeyspecs: Mapping[Any, Spec] = attr.ib(factory=dict)
     _optkeyspecs: Mapping[Any, Spec] = attr.ib(factory=dict)
