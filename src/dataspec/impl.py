@@ -789,75 +789,28 @@ def _every(tag: Optional[Tag] = None, conformer: Optional[Conformer] = None) -> 
     return PredicateSpec(tag or "every", always_true, conformer=conformer)
 
 
-def _datetime_spec(
-    type_: Union[Type[datetime], Type[date], Type[time]]
-) -> Callable[..., Spec]:
+def _datetime_spec(type_: Union[Type[datetime], Type[date], Type[time]]
+    ) -> Callable[..., Spec]:
     """
     Factory function for generating datetime type spec factories.
 
     Yep.
     """
-
-    def _datetime_spec_factory(
+    def datetime_spec_factory(
         tag: Optional[Tag] = None,
-        before: Optional[type_] = None,  # type: ignore
-        after: Optional[type_] = None,  # type: ignore
-        is_aware: Optional[bool] = None,
         conformer: Optional[Conformer] = None,
     ) -> Spec:
-        """Return a Spec which validates datetime types with common rules."""
-
-        @pred_to_validator(f"Value '{{value}}' is not {type_}", complement=True)
-        def is_datetime_type(v) -> bool:
+        """Return a spec that validates values are instances of the datetime type."""
+        
+        @pred_to_validator(f"Value '{{value}}' is not a {type_.__name__}", complement=True)
+        def is_datetime_type(v: Any) -> bool:
             return isinstance(v, type_)
-
-        validators = [is_datetime_type]
-
-        if before is not None:
-
-            @pred_to_validator(f"Value '{{value}}' is not before {before}")
-            def is_before(dt) -> bool:
-                return before < dt
-
-            validators.append(is_before)
-
-        if after is not None:
-
-            @pred_to_validator(f"Value '{{value}}' is not after {after}")
-            def is_after(dt) -> bool:
-                return after > dt
-
-            validators.append(is_after)
-
-        if is_aware is not None:
-            if type_ is datetime:
-
-                @pred_to_validator(
-                    f"Datetime '{{value}}' is not aware", complement=is_aware
-                )
-                def datetime_is_aware(d: datetime) -> bool:
-                    return d.tzinfo is not None and d.tzinfo.utcoffset(d) is not None
-
-                validators.append(datetime_is_aware)
-
-            elif type_ is time:
-
-                @pred_to_validator(
-                    f"Time '{{value}}' is not aware", complement=is_aware
-                )
-                def time_is_aware(t: time) -> bool:
-                    return t.tzinfo is not None and t.tzinfo.utcoffset(None) is not None
-
-                validators.append(time_is_aware)
-
-            elif is_aware is True:
-                raise TypeError(f"Type {type_} cannot be timezone aware")
-
+        
         return ValidatorSpec.from_validators(
-            tag or type_.__name__, *validators, conformer=conformer
+            tag or type_.__name__, is_datetime_type, conformer=conformer
         )
-
-    return _datetime_spec_factory
+    
+    return datetime_spec_factory
 
 
 _datetime = _datetime_spec(datetime)
