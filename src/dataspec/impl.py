@@ -255,9 +255,9 @@ class ValidatorSpec(Spec):
         specs = []
         for pred in preds:
             if isinstance(pred, ValidatorSpec):
-                specs.append(pred)
-            else:
                 specs.append(ValidatorSpec(pred.__name__, pred))
+            else:
+                specs.append(pred)
 
         def do_validate(v) -> Iterator[ErrorDetails]:
             for spec in specs:
