@@ -656,10 +656,10 @@ def _tag_maybe(
 
 
 def _anypred(*preds: SpecPredicate, conformer: Optional[Conformer] = None) -> Spec:
+
+    return PredicateSpec(tag or "any", pred=_any_pred, conformer=conformer)
     """Return a Spec which may be satisfied if the input value satisfies at least one
     input Spec."""
-    tag, preds = _tag_maybe(*preds)  # pylint: disable=no-value-for-parameter
-    specs = [s(pred) for pred in preds]
 
     def _any_pred(e) -> bool:
         for spec in specs:
@@ -667,8 +667,8 @@ def _anypred(*preds: SpecPredicate, conformer: Optional[Conformer] = None) -> Sp
                 return True
 
         return False
-
-    return PredicateSpec(tag or "any", pred=_any_pred, conformer=conformer)
+    specs = [s(pred) for pred in preds]
+    tag, preds = _tag_maybe(*preds)  # pylint: disable=no-value-for-parameter
 
 
 def _allpred(*preds: SpecPredicate, conformer: Optional[Conformer] = None) -> Spec:
