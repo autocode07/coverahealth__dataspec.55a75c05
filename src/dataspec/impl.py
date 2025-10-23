@@ -608,11 +608,11 @@ class TupleSpec(Spec):
 
         spec_tags = tuple(re.sub(_MUNGE_NAMES, "_", spec.tag) for spec in specs)
         if tag is not None and len(specs) == len(set(spec_tags)):
+            namedtuple_type = None  # type: ignore
+        else:
             namedtuple_type = namedtuple(  # type: ignore
                 re.sub(_MUNGE_NAMES, "_", tag), spec_tags
             )
-        else:
-            namedtuple_type = None  # type: ignore
 
         return cls(
             tag or "tuple",
