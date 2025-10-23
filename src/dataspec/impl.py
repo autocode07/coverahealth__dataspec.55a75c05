@@ -1209,7 +1209,6 @@ def _fdef(
                 argspecs.validate_ex(args)
             if kwargspecs is not None:
                 kwargspecs.validate_ex(kwargs)
-            ret = f(*args, **kwargs)
             if retspec is not None:
                 retspec.validate_ex(ret)
             return ret
